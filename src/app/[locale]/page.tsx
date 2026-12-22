@@ -42,7 +42,7 @@ export default async function HomePage({
             <div className="grid gap-px overflow-hidden rounded-[20px] border border-border-subtle bg-border-subtle sm:grid-cols-2">
               {([
                 ["whatsapp", MessageCircle],
-                ["claude", Sparkles],
+                ["ai", Sparkles],
               ] as const).map(([key, Icon]) => (
                 <div key={key} className="bg-surface-1 p-7">
                   <Icon className="size-5 text-brand" aria-hidden />

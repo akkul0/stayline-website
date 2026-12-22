@@ -2,10 +2,20 @@
 export const SITE_NAME = "StayLine";
 export const CONTACT_EMAIL = "info@stayline.net";
 
-/** StayLine API (demo randevuları). Vercel'de NEXT_PUBLIC_STAYLINE_API_URL ile değiştirilebilir. */
-export const API_URL = (
-  process.env.NEXT_PUBLIC_STAYLINE_API_URL ?? "https://guestflow-production.up.railway.app/api/v1"
-).replace(/\/+$/, "");
+/**
+ * İşletenin yasal kimliği. Yasal sayfaların iletişim bölümünde gösterilir;
+ * boş bırakılan satır görünmez. Aydınlatma metni ve e-ticaret mevzuatı için
+ * adres, telefon, vergi numarası ve KEP adresi de yazılmalı.
+ */
+export const LEGAL_ENTITY: Record<"operator" | "address" | "phone" | "kep" | "tax", string> = {
+  operator: "İsmail Akkul (StayLine)",
+  address: "",
+  phone: "",
+  kep: "",
+  tax: "",
+};
+
+export { API_URL } from "./api-url";
 
 /** Primary navigation (labels come from the `nav` message namespace). */
 export const NAV_LINKS = [

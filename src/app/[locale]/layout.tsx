@@ -11,6 +11,7 @@ import { SITE_URL, buildAlternates } from "@/lib/seo";
 import { Providers } from "@/components/providers";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { CookieNotice } from "@/components/cookie-notice";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -90,6 +91,7 @@ export default async function LocaleLayout({
               <main className="flex-1">{children}</main>
               <Footer />
             </div>
+            <CookieNotice />
           </Providers>
         </NextIntlClientProvider>
       </body>

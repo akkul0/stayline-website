@@ -99,9 +99,9 @@
         "title": "Meta WhatsApp Cloud API",
         "body": "The official WhatsApp Business platform. Use your own verified number and Meta-approved message templates."
       },
-      "claude": {
-        "title": "Enterprise-grade AI",
-        "body": "Reply drafting, request classification and translation run on advanced AI models, configurable per hotel."
+      "ai": {
+        "title": "AI on our own server",
+        "body": "Understanding messages, translation and draft replies are done by AI models running on our own server in Türkiye; guest messages don't go to another AI company."
       }
     },
     "cta": {
@@ -767,16 +767,16 @@
       },
       "security": {
         "title": "Roles & security",
-        "body": "Granular roles keep data scoped, and tokens never reach the browser thanks to a back-end-for-front-end proxy.",
+        "body": "Everyone sees only the sections they are authorised for. Accounts can be protected with two-step verification.",
         "bullets": [
-          "Roles: super admin, hotel admin, manager, agent",
-          "Multi-hotel, fully tenant-scoped",
-          "JWT auth with refresh-token rotation",
-          "Tokens kept server-side via a BFF proxy"
+          "Admin, manager, department chief and front desk roles",
+          "Each hotel's data kept apart from the others",
+          "Two-step verification and account lock after wrong attempts",
+          "Guest data deleted automatically when its period ends"
         ]
       }
     },
-    "note": "A note on honesty: StayLine sends staff notifications as 1:1 WhatsApp messages (the Cloud API does not support group sending), and chat and dashboards currently refresh by polling. We'd rather tell you exactly what it does than over-promise."
+    "note": "Staff notifications go out as individual WhatsApp messages, because the WhatsApp Cloud API does not support sending to groups."
   },
   "contact": {
     "hero": {
@@ -833,7 +833,7 @@
       },
       {
         "q": "Is our data secure and where is it stored?",
-        "a": "Access is role-scoped per hotel, authentication uses short-lived tokens kept server-side, and processing relies on trusted providers (such as Meta for WhatsApp). See our Privacy Policy for details."
+        "a": "The database and the AI run on our own server in Türkiye; guest messages are not sent to a third-party AI company. Messages pass through Meta because that is how WhatsApp works. Staff see only what they are authorised for, and messages are deleted automatically after 12 months. Details are in the Privacy Policy."
       },
       {
         "q": "Can it import our PMS guest list?",
@@ -856,539 +856,671 @@
   "legal": {
     "privacy": {
       "title": "Privacy Policy",
-      "lastUpdated": "Last updated: 14 June 2026",
-      "intro": [],
+      "lastUpdated": "Last updated: 22 December 2026",
+      "intro": [
+        "This policy explains how StayLine uses personal data. It is for people who visit this site or ask for a demo, hotels that use StayLine, and guests who write to those hotels."
+      ],
       "sections": [
         {
-          "heading": "1. Purpose and Scope",
+          "heading": "1. Who we are and who is responsible",
           "body": [
-            "This Privacy Policy (the \"Policy\") has been prepared to explain the principles under which personal data obtained in connection with the guest communication, operations management, and artificial intelligence-supported digital services provided by StayLine is collected, processed, stored, transferred, and protected. This Policy covers the hotels using the StayLine platform, platform users, guests, website visitors, and other data subjects whose personal data is processed by StayLine.",
-            "StayLine is a cloud-based technology platform that enables accommodation businesses to communicate effectively, rapidly, and multilingually with their guests through digital communication channels, primarily WhatsApp, and that offers artificial intelligence-supported response systems, request management, task routing, reporting, and operational analysis tools. The platform has been developed to help businesses in the accommodation sector improve their guest experience, optimize their operational processes, and manage their communication processes under a centralized structure.",
-            "The StayLine brand and platform are operated by İsmail Akkul, and unless otherwise expressly stated within the scope of this Policy, the term \"StayLine\" refers to the natural or legal person operating the platform.",
-            "With respect to guest data processed through the platform, the relevant hotel or accommodation business benefiting from StayLine's services holds the status of data controller and has the authority to determine the purposes and means of processing personal data. StayLine, on the other hand, acts as a data processor processing the personal data in question solely in accordance with the instructions of the relevant data controller. For this reason, the fundamental decision and responsibility regarding the processing of guests' personal data rest with the relevant hotel or accommodation business.",
-            "However, with respect to persons who visit StayLine's website, users who request a demo, platform account holders, business partners, suppliers, potential customers, and persons who communicate directly with StayLine, the data controller is StayLine directly. The data processing activities carried out in this scope are conducted in compliance with the national and international legislation in force on the protection of personal data.",
-            "StayLine adopts the protection of the confidentiality and security of personal data as a fundamental principle and takes the necessary technical and administrative measures to ensure that personal data is processed lawfully, in accordance with the rules of honesty, and for specific, explicit, and legitimate purposes. This Policy sets out the general principles regarding the processing of personal data and is intended to provide information about the rights of data subjects and StayLine's obligations concerning data protection."
+            "StayLine is a software service that lets hotels communicate with their guests over WhatsApp and phone. It is operated by İsmail Akkul.",
+            "Who is responsible for your personal data depends on how you reach us:"
+          ],
+          "bullets": [
+            "If you are a guest of a hotel, the hotel is the data controller. StayLine processes the data on the hotel's behalf and instructions (data processor).",
+            "If you visit this site, ask for a demo, write to us or work with us as a representative of a customer hotel, StayLine is the data controller. Details are in the KVKK Disclosure Notice."
           ]
         },
         {
-          "heading": "2. Personal Data Processed",
+          "id": "misafir",
+          "heading": "2. If you are a hotel guest",
           "body": [
-            "Due to the nature of the services provided by StayLine, personal data in various categories may be processed during the use of the platform. The scope of the personal data processed may vary depending on the manner in which the relevant hotel uses the platform, the service modules activated, user preferences, and the content of communication conducted with guests.",
-            "Within the scope of the platform, in order to manage guests' identity, communication, and reservation processes, data such as name and surname, telephone number, electronic mail address, nationality information, date of birth, room number, reservation number, check-in and check-out dates, reservation source, agency information, VIP status information, and the descriptions, notes, and similar information recorded into the system by the hotel may be processed.",
-            "Within the scope of digital communication activities conducted via StayLine, the WhatsApp telephone number, message contents, message sending and delivery information, date and time records, references relating to media files, translation records created within the scope of multilingual communication services, response suggestions generated by artificial intelligence, and other operational data relating to messaging processes may be processed.",
-            "Within the scope of the use of the platform by hotel staff and authorized users, data such as username, name and surname, electronic mail address, role and authorization information, contact information used for notification purposes, last login records, session information, and system usage records may be processed.",
-            "In addition, in order to ensure the security of the platform, monitor its performance, detect errors and security breaches, maintain system continuity, and improve service quality, technical data such as IP address, device information, browser information, access records, transaction logs, error logs, and similar data may also be processed.",
-            "The personal data processed by StayLine is limited to the data necessary for the provision of the service, and the data minimization principle is observed. Personal data is processed in a manner connected with, limited to, and proportionate to the purposes of processing; unnecessary or purpose-exceeding data processing activities are avoided.",
-            "As a rule, StayLine does not intend to process health data, biometric data, genetic data, or similar special-category personal data. However, should guests or users of their own volition share such information in message contents, or should it be transferred to the system by the relevant hotel as a requirement of the service, the data in question may be processed solely for the purpose of providing the service, in accordance with the instructions of the relevant data controller, and by applying the security measures stipulated by the legislation in force."
+            "When you write on WhatsApp to a hotel that uses StayLine, or call the hotel's phone assistant, we process the following on the hotel's behalf:"
+          ],
+          "bullets": [
+            "Your phone number, WhatsApp display name and language",
+            "The messages, photos, voice notes, documents and location you send",
+            "Details from the hotel's own system or list: name, room, check-in and check-out dates, nationality, reservation number, people staying with you",
+            "If you make a request, its content and status"
+          ],
+          "note": [
+            "We use these to answer you, translate into your language, pass your request to the right department and measure the hotel's service quality. We don't sell your data, use it for advertising or share it with other hotels.",
+            "Phone calls are not recorded. Speech is turned into text during the call, your request is taken from it, and the transcript is not kept.",
+            "If you write something sensitive, such as an allergy or a health condition, it is passed to hotel staff only to fulfil your request. Please don't share such details unless needed.",
+            "To see, correct or delete your data, contact the hotel you stayed at. If you write to us, we forward your request to the hotel."
           ]
         },
         {
-          "heading": "3. Purposes of Processing Personal Data",
+          "heading": "3. Artificial intelligence",
           "body": [
-            "The personal data processed by StayLine is processed for the purpose of providing the platform in a secure, uninterrupted, and effective manner. In this scope, personal data may be processed for the purposes of creating and managing user accounts, carrying out user authentication processes, providing platform access, personalizing services, and improving the user experience.",
-            "In order to manage guest communication processes, personal data may be processed for the purposes of transmitting, receiving, storing, and managing messages via WhatsApp and other integrated communication channels, and recording, classifying, routing to the relevant departments, and concluding guest requests. In addition, data processing activities may also be carried out for the purpose of providing multilingual communication services, translating message contents, and communicating more effectively with guests.",
-            "Within the scope of the artificial intelligence-supported services offered within the platform, personal data may be processed for the purposes of generating response suggestions, analyzing requests, classifying content, accelerating operational processes, and providing more efficient service to users. Artificial intelligence-supported operations are carried out only to the extent necessary for the provision of the service and in compliance with the relevant legislation.",
-            "Personal data may also be processed for the purpose of providing the reporting, analysis, and performance measurement services offered to hotel businesses. In this scope, platform usage statistics may be generated, service performance may be evaluated, and analyses aimed at improving operational processes may be carried out.",
-            "The personal data processed by StayLine may also be used for the purposes of providing technical support services, meeting user requests, detecting errors and system problems, ensuring information security, preventing unauthorized access, carrying out the maintenance and update processes of the platform, and monitoring system performance.",
-            "In addition, personal data may be processed for the purposes of fulfilling obligations arising from the legislation in force, responding to the requests of authorized public institutions and organizations, conducting legal processes, resolving disputes, establishing, exercising, and protecting rights, and carrying out audit activities.",
-            "StayLine shall in no way use personal data in a manner contrary to the legislation in force; in processing personal data, it acts in accordance with the principles of lawfulness, honesty, transparency, purpose connection, data minimization, and proportionality."
+            "We use AI to understand and translate your message and to prepare an answer. The answer may be sent automatically or approved by staff first; the hotel decides."
+          ],
+          "bullets": [
+            "The AI models run on our own server in Türkiye. Your messages, photos and voice are not sent to a third-party AI company.",
+            "Your messages are not used to train AI models.",
+            "The AI makes no legal or similarly significant decision about you. You can write at any time that you want to talk to a person."
+          ],
+          "note": [
+            "AI can make mistakes. For health, safety or emergencies, contact reception or call 112 directly."
           ]
         },
         {
-          "heading": "4. Legal Grounds for Processing Personal Data",
+          "heading": "4. Who we share data with",
           "body": [
-            "StayLine processes personal data in compliance with the legislation on the protection of personal data in force in the countries where it operates. During the processing of personal data, the principles of lawfulness, honesty, transparency, purpose limitation, data minimization, and proportionality are taken as a basis; data processing activities are carried out only for specific, explicit, and legitimate purposes.",
-            "Data processing activities carried out within the scope of the European Union General Data Protection Regulation (GDPR) are based on the legal grounds of the performance of a contract concluded or to be concluded with the data subject, the fulfillment of the legal obligations of StayLine or the businesses benefiting from the service, the protection of the legitimate interests of the data controller or third parties, and, where required by legislation, obtaining the explicit consent of the data subject. Depending on the nature of the processing activity, the other legal grounds regulated under Article 6 of the GDPR may also be relied upon.",
-            "With respect to the legislation of the Republic of Türkiye, personal data is processed within the scope of the conditions for processing personal data regulated under Articles 5 and 6 of the Personal Data Protection Law No. 6698. In this scope, data may be processed on the basis of the legal grounds of being expressly stipulated in the laws, being directly related to the establishment or performance of a contract, being mandatory for the data controller to fulfill its legal obligation, processing being necessary for the establishment, exercise, or protection of a right, the existence of the legitimate interests of the data controller provided that no harm is caused to the fundamental rights and freedoms of the data subject, and, where necessary, obtaining the explicit consent of the data subject.",
-            "A significant portion of the personal data processed by StayLine is based on the legal ground of the performance of a contract, for the purpose of providing the platform services and conducting the service relationship between the relevant hotels and users. In addition, activities such as ensuring system security, improving service quality, resolving technical problems, and preventing the risks of fraud and unauthorized use may be carried out within the scope of the legitimate interests of the data controller.",
-            "With respect to guest data processed through StayLine, the data controller is the relevant hotel or accommodation business. For this reason, the relevant hotel is primarily responsible for fulfilling the information obligation toward guests, obtaining explicit consent where necessary, complying with electronic communication and commercial communication legislation, and determining the legal grounds for data processing activities. StayLine, on the other hand, acts as a data processor solely in accordance with the instructions of the data controller.",
-            "With respect to communication activities carried out via the WhatsApp Business Platform, the relevant hotel is responsible for obtaining the necessary permissions, approvals, and disclosures within the framework of the legislation in force and the policies and rules published by Meta Platforms. In this scope, StayLine provides the technical infrastructure as a data processor and does not assume the obligations of the data controller.",
-            "In exceptional cases where the processing of special-category personal data is necessary, StayLine applies the additional security measures stipulated in the relevant legislation and processes the data in question only to the extent that the legal conditions for processing exist."
+            "These are the providers the service needs in order to work:"
+          ],
+          "table": {
+            "head": [
+              "Who",
+              "What for",
+              "Which data",
+              "Where"
+            ],
+            "rows": [
+              [
+                "Meta (WhatsApp Business Platform)",
+                "Delivering WhatsApp messages",
+                "Phone number, messages and attachments",
+                "Outside Türkiye"
+              ],
+              [
+                "Our hosting and e-mail provider (Hostinger)",
+                "This site and e-mail",
+                "Site visit logs, e-mail content",
+                "May be outside Türkiye"
+              ],
+              [
+                "Phone operator",
+                "Calls to the phone assistant",
+                "Caller number, call traffic",
+                "Türkiye"
+              ],
+              [
+                "The hotel's property management system (PMS)",
+                "Getting the guest list",
+                "We receive data from it; we don't send it your messages",
+                "Provider chosen by the hotel"
+              ],
+              [
+                "Public authorities",
+                "Legal obligation",
+                "Only what the law requires",
+                "Türkiye"
+              ]
+            ]
+          },
+          "note": [
+            "Map and weather services receive only the hotel's location, never guest details. Google reviews of the hotel are read, as published, through a review service."
           ]
         },
         {
-          "heading": "5. WhatsApp Business Services",
+          "heading": "5. Transfers abroad",
           "body": [
-            "StayLine makes use of the WhatsApp Business Platform and WhatsApp Cloud API infrastructure provided by Meta Platforms for the purpose of providing guest communication services. Messaging activities carried out via the platform are conducted through the relevant hotel's WhatsApp Business account, and StayLine provides technical infrastructure and management services in this process.",
-            "In order to transmit, display, and manage messages sent or received via StayLine, telephone numbers, message contents, messaging records, date and time information, media content, and related communication data may be processed by Meta Platforms. There may be cases in which StayLine does not have direct control over the data processing activities carried out in this scope, and Meta Platforms may carry out independent data processing activities within the framework of its own terms of service and privacy policies.",
-            "Personal data processed during the use of the WhatsApp Business Platform may be stored, processed, or transferred by Meta Platforms on servers located in different countries. With respect to such data processing activities, Meta Platforms' own data protection policies, terms of use, and international data transfer mechanisms apply.",
-            "Although StayLine provides the technical integration necessary for the continuity of the services offered via the WhatsApp Business Platform, it does not have direct control over the data processing activities carried out by Meta Platforms, service interruptions, policy changes, or technical problems arising from third-party systems. For this reason, the responsibilities that Meta Platforms has under the relevant legislation with respect to the data processing activities arising from its own systems are reserved.",
-            "Platform users and guests, if they benefit from the WhatsApp services provided through StayLine, also accept that they are at the same time subject to the current terms of use, data processing policies, and privacy rules published by Meta Platforms and WhatsApp. Users are advised to also review the current policies and terms published by WhatsApp and Meta Platforms.",
-            "In the communication activities conducted via the WhatsApp Business Platform, StayLine processes data only to the extent necessary for the provision of the service and does not use the data in question for its own commercial purposes, sell it, or share it with unauthorized third parties."
+            "StayLine's database and AI are in Türkiye. WhatsApp messages, however, pass through Meta's servers abroad because that is how WhatsApp works.",
+            "This transfer is subject to Article 9 of the KVKK. For guest messages, the hotel as data controller must provide the appropriate safeguard; StayLine gives the hotel the information and documents it needs for this. Guests who don't want their data transferred abroad can contact the hotel at reception or by phone."
           ]
         },
         {
-          "heading": "6. Use of Artificial Intelligence Technologies",
+          "id": "sureler",
+          "heading": "6. How long we keep data",
           "body": [
-            "StayLine makes use of artificial intelligence-supported technologies for the purpose of managing guest communication processes more effectively, improving service quality, and optimizing operational processes. Artificial intelligence systems may be used in certain features of the platform for the purpose of improving the user experience and contributing to the more efficient conduct of hotel operations.",
-            "In this scope, artificial intelligence technologies may be used for the purposes of analyzing guest messages, performing automatic translation in multilingual communication processes, classifying requests according to their content, routing to the relevant departments, generating response suggestions, supporting operational reporting, and enabling users to benefit from the services more effectively.",
-            "To the extent necessary for the provision of artificial intelligence-supported services, message contents, communication records, and limited contextual information that is mandatory for the provision of the service may be processed by third-party artificial intelligence service providers. StayLine currently makes use of the Claude technology provided by Anthropic in some of its artificial intelligence services. However, StayLine may also work with different artificial intelligence service providers in line with the improvement of service quality or technical requirements.",
-            "The responses, translations, classifications, or suggestions generated by artificial intelligence systems are produced as a result of automatic processes and are not always error-free, complete, or a guarantee of a particular outcome. For this reason, evaluating the accuracy of the content generated by artificial intelligence and, where deemed necessary, subjecting it to human review is the responsibility of the relevant users and hotel businesses.",
-            "The personal data processed by StayLine is not used for any purpose other than the provision of artificial intelligence services, and the data in question is not processed for the purpose of developing or training StayLine's own artificial intelligence models. Likewise, the necessary technical and contractual measures are taken to ensure that the personal data processed by StayLine is not used for the purpose of training third-party artificial intelligence systems.",
-            "StayLine undertakes to act in accordance with the data minimization principle in the use of artificial intelligence technologies, to process only the data necessary for the provision of the service, and to apply reasonable technical and administrative security measures aimed at protecting the confidentiality of personal data.",
-            "The processes relating to the use of artificial intelligence technologies are carried out within the framework of the legislation on the protection of personal data in force, international data protection standards, and the security policies of the relevant service providers."
+            "Data whose period has ended is deleted from the system automatically and permanently. The hotel can ask for earlier deletion or delete it itself."
+          ],
+          "table": {
+            "head": [
+              "Data",
+              "Kept for"
+            ],
+            "rows": [
+              [
+                "Messages, photos, voice notes and documents",
+                "12 months"
+              ],
+              [
+                "Guest record (name, phone, room, stay dates)",
+                "12 months after check-out"
+              ],
+              [
+                "Chats that staff delete in the dashboard",
+                "Permanently deleted after 30 days"
+              ],
+              [
+                "Request records (e.g. \"the air conditioning is broken\")",
+                "24 months"
+              ],
+              [
+                "Raw notifications from WhatsApp",
+                "30 days at most"
+              ],
+              [
+                "Demo booking details",
+                "12 months after the booking"
+              ],
+              [
+                "Dashboard account",
+                "Until the account is deleted or the hotel's contract ends"
+              ],
+              [
+                "Security log (who did what and when, IP address)",
+                "24 months"
+              ],
+              [
+                "E-mail correspondence",
+                "24 months at most after the matter is closed; for the legal period if it concerns a contract or dispute"
+              ],
+              [
+                "Invoices and contract documents",
+                "The periods in tax and commercial law (generally up to 10 years)"
+              ]
+            ]
+          },
+          "note": [
+            "Copies in backups are deleted when the backup itself expires. If there is a legal dispute or an official request, the data concerned may be kept until it is resolved."
           ]
         },
         {
-          "heading": "7. Third-Party Service Providers",
-          "body": [
-            "StayLine makes use of certain third-party service providers, technology business partners, and infrastructure providers for the purpose of operating the platform in a secure, uninterrupted, and efficient manner. These service providers may be used for the purposes of operating the messaging infrastructure, providing artificial intelligence-supported services, providing data hosting services, ensuring system security, carrying out technical maintenance activities, and sustaining the general operation of the platform.",
-            "In this scope, StayLine makes use of the services provided by Meta Platforms for the purpose of providing the WhatsApp Business Platform and WhatsApp Cloud API integration. The artificial intelligence technologies provided by Anthropic may be utilized for the purpose of providing artificial intelligence-supported translation, content analysis, classification, and response suggestion services. In addition, Railway and similar infrastructure service providers may be used for the purpose of hosting the platform, managing the database, ensuring system continuity, and operating the technical infrastructure.",
-            "StayLine may work with different service providers, change its existing service providers, or add new service providers in the event of the development of services, the meeting of technical needs, or the emergence of operational requirements. Such changes are carried out in compliance with the legislation in force and data security obligations.",
-            "Third-party service providers may access personal data only to the extent necessary for the provision of the services and within the limits of their authorization. These service providers are not permitted to use personal data for their own purposes, and the data in question may be processed only for the purposes determined by StayLine and within the framework of the relevant contractual obligations.",
-            "StayLine applies reasonable technical, administrative, and contractual measures in order to ensure that third-party service providers act in compliance with data security and confidentiality obligations. However, with respect to the independent data processing activities that third-party service providers carry out within their own systems, the privacy policies and terms of use of the relevant providers shall apply.",
-            "Personal data, due to the nature of the service, may be processed in the systems of third-party service providers located domestically or abroad, and such data transfers are carried out by taking the necessary security measures within the scope of the data protection legislation in force."
+          "heading": "7. How we protect data",
+          "bullets": [
+            "Connections to the site and dashboard are encrypted (HTTPS).",
+            "Each hotel's data is kept apart from the others; staff see only the sections they are authorised for.",
+            "Passwords are stored in a form that cannot be reversed. The hotel's WhatsApp and PMS access keys are encrypted.",
+            "Accounts lock after repeated wrong attempts; two-step verification can be turned on.",
+            "Sensitive actions such as permission changes, data exports and deletions are logged.",
+            "Notifications that cannot be verified as coming from WhatsApp are not processed."
+          ],
+          "note": [
+            "No system is completely secure. If you notice a vulnerability, please write to info@stayline.net."
           ]
         },
         {
-          "heading": "8. Transfer of Personal Data",
+          "heading": "8. If there is a data breach",
           "body": [
-            "The personal data processed by StayLine may be transferred to third parties in compliance with the legislation in force, for the purposes of achieving the purposes set out in this Privacy Policy, providing the platform services, fulfilling legal obligations, and operating the system securely.",
-            "In this scope, personal data may be transferred to the relevant hotels or accommodation businesses benefiting from the platform services, to the technology providers used for the purpose of providing the messaging infrastructure, to the service providers used for the purpose of providing artificial intelligence services, to the business partners providing data hosting and technical infrastructure services, to legally authorized public institutions and organizations, to courts, to enforcement offices, to regulatory and supervisory authorities, and to other persons or institutions authorized by legislation to request information.",
-            "The data transfers carried out by StayLine are conducted by observing the data minimization principle and only to the extent necessary for the provision of the relevant service. The scope of the personal data transferred is kept limited to the purpose of the transfer, and unnecessary or disproportionate data sharing is avoided.",
-            "StayLine applies appropriate technical and administrative security measures in the processes of transferring personal data and takes the necessary contractual and organizational measures aimed at protecting the confidentiality of personal data. Access to personal data is limited solely to persons who have access authorization as required by their duties.",
-            "Due to the structure of the platform and the technological infrastructures used, personal data may be transferred to service providers located domestically or abroad, or may be processed in the systems of these providers. Such transfers are carried out within the framework of the security mechanisms and protective measures stipulated in the data protection legislation in force.",
-            "StayLine does not in any way sell, rent, transfer to third parties for the purpose of obtaining commercial gain, or use personal data in advertising and marketing activities aimed at profiling users or guests. Personal data is processed and transferred only for the purposes set out in this Policy and to the extent permitted by the relevant legislation."
+            "When we learn of a breach affecting guest data, we inform the hotel concerned without delay and within 48 hours at the latest. For data we control, we notify the Turkish Personal Data Protection Board within 72 hours at the latest, and the people affected as soon as reasonably possible."
           ]
         },
         {
-          "heading": "9. Data Retention Periods",
+          "heading": "9. Children",
           "body": [
-            "The personal data processed by StayLine is retained for the period required by the purposes of processing and by taking into account the retention obligations stipulated in the legislation in force. In determining the retention period of personal data, the nature of the data, the purpose of processing, whether the service relationship continues, the contractual obligations between the parties, possible legal disputes, and the statutes of limitation and retention periods stipulated in the relevant legislation are taken into consideration.",
-            "Guest data processed within the scope of the platform may, as a rule, be retained for the period during which the relevant hotel continues to benefit from StayLine's services. Upon the request of the relevant hotel holding the status of data controller or in cases required by legislation, the data in question may be deleted, anonymized, or closed to access.",
-            "Information relating to user accounts, technical records, transaction logs, and security records may be retained for the period deemed necessary for the purposes of ensuring system security, resolving possible disputes, carrying out audit activities, and fulfilling legal obligations.",
-            "In the event that the purpose requiring the processing of personal data ceases to exist, the relevant retention period expires, or the data subject's request is accepted within the scope of the legislation, personal data is deleted, destroyed, or anonymized in compliance with the legislation in force. However, in cases where the legislation in force requires personal data to be retained for a further specified period, the data in question may continue to be retained solely for the purpose of fulfilling the relevant obligation.",
-            "During deletion, destruction, and anonymization operations, reasonable technical and administrative measures are applied to render personal data inaccessible, irretrievable, or incapable of being reused by unauthorized persons.",
-            "StayLine undertakes not to retain personal data for longer than necessary and to act in accordance with the data minimization principle."
+            "This site and the dashboard are not aimed at children. A hotel may transfer the name and date of birth of children staying with their family from its own records; these are used only for the stay."
           ]
         },
         {
-          "heading": "10. Data Security",
+          "heading": "10. Your rights",
           "body": [
-            "StayLine accepts the protection of the confidentiality, integrity, and accessibility of the personal data it processes as a fundamental obligation and applies reasonable, appropriate, and up-to-date technical and administrative security measures in order to prevent the unlawful processing of personal data and its access, disclosure, alteration, loss, or damage by unauthorized persons.",
-            "In this scope, StayLine may use security measures such as role-based access control mechanisms, authorization systems, secure server infrastructures, encrypted data communication protocols, authentication methods, keeping access and transaction records, applying regular security updates, system monitoring activities, backup processes, and similar measures. Access to personal data is limited solely to persons authorized to the extent required by their duties, and access authorizations are reviewed regularly.",
-            "StayLine also takes care to ensure that the third-party technology providers and infrastructure service servers from which it receives services meet reasonable security standards regarding data security and, where necessary, stipulates contractual security obligations.",
-            "However, due to the nature of data transfer methods carried out over the internet and electronic storage systems, it is accepted that no technological infrastructure can provide absolute security. Although StayLine takes care to take all necessary reasonable measures for the purpose of protecting personal data, it cannot be guaranteed that the risks that may arise due to the unlawful acts of third parties, cyberattacks, technical malfunctions, interruptions occurring in communication infrastructures, force majeure, or other events occurring beyond StayLine's control will be completely eliminated.",
-            "In the event that a possible security breach is detected, StayLine aims to carry out the necessary technical and administrative interventions to the extent required by the legislation in force, to take reasonable measures to mitigate the effects of the breach, and, where necessary, to inform the authorized authorities and the relevant data subjects in compliance with the legislation.",
-            "Users and the businesses benefiting from the platform are also responsible for ensuring the security of their own account information, user passwords, and access authorizations. Situations giving rise to suspicion of unauthorized access must be reported to StayLine without delay."
+            "Under Article 11 of the KVKK you have the right to:"
+          ],
+          "bullets": [
+            "Learn whether your personal data is processed, and ask for information if it is",
+            "Learn why it is processed and whether it is used for that purpose",
+            "Know the third parties it is transferred to, in Türkiye or abroad",
+            "Have incomplete or wrong data corrected",
+            "Have it erased or destroyed",
+            "Have corrections and erasure passed on to those the data was transferred to",
+            "Object to a result against you that comes solely from automated analysis",
+            "Claim compensation for damage caused by unlawful processing"
+          ],
+          "note": [
+            "If you are in the European Union, your GDPR rights of access, rectification, erasure, restriction, objection and data portability, and your right to complain to the supervisory authority in your country, are reserved.",
+            "Section 7 of the KVKK Disclosure Notice and the Data Deletion page explain how to apply."
           ]
         },
         {
-          "heading": "11. Rights of Data Subjects",
+          "heading": "11. Changes",
           "body": [
-            "Persons whose personal data is processed have various rights within the scope of the data protection legislation in force. In this scope, data subjects have the opportunity to learn whether their personal data is being processed, to request information thereon if it has been processed, to learn the purpose of processing their personal data and whether it is used in accordance with its purpose, to learn the third parties to whom their personal data is transferred, to request the correction of their personal data that has been processed incompletely or incorrectly, to request the deletion or destruction of their personal data, to request the restriction of data processing activities, to object to data processing activities, and to exercise the other rights stipulated by the relevant legislation.",
-            "To the extent permitted by the applicable legislation, data subjects may also request that their personal data be provided to them in a structured, commonly used, and machine-readable format or transferred to another data controller. In addition, their rights to object to the results arising as a consequence of the analysis of personal data exclusively through automated systems are also reserved.",
-            "With respect to the personal data processed by StayLine in the capacity of data controller, data subjects may submit their requests relating to their rights to StayLine through the communication channels set out in this Policy. Applications will be evaluated and concluded within the periods stipulated in the legislation in force.",
-            "However, with respect to guest data processed through the StayLine platform, the data controller is the relevant hotel or accommodation business. For this reason, some requests relating to guests' personal data may need to be directed directly to the relevant data controller. In cases where StayLine acts as a data processor, it may forward the requests of data subjects to the data controller or provide the necessary technical and administrative support in accordance with the instructions of the data controller.",
-            "StayLine undertakes to demonstrate the necessary cooperation in order to ensure that data subjects can effectively exercise their rights and to fulfill its obligations arising from the legislation in force. However, during the evaluation of the application, it may be necessary to verify the identity of the applicant and to evaluate the request within the scope of the relevant legislation.",
-            "Data subjects may submit their requests or questions relating to the processing of their personal data to StayLine through the contact addresses specified below:",
-            "Email: info@stayline.net"
+            "When we change this text we update the date above. We e-mail customer hotels about important changes before they take effect. If a new use needs explicit consent, we will ask for it separately; continuing to use the site does not count as consent."
           ]
         },
         {
-          "heading": "12. International Data Transfers",
-          "body": [
-            "Due to the nature of the services provided by StayLine, some of the technology providers, cloud service providers, artificial intelligence service providers, and communication infrastructure providers used in the operation of the platform may operate in different countries or may process data on servers located in different countries. For this reason, personal data may be transferred abroad or processed in systems located abroad for the purposes of providing the services, operating the technical infrastructure, carrying out data storage activities, providing artificial intelligence-supported services, and conducting communication processes.",
-            "International data transfers are carried out by taking into account the legislation on the protection of personal data in force, international data protection standards, and the regulations of the relevant data protection authorities. StayLine takes care to apply reasonable technical, administrative, and contractual measures aimed at protecting the rights and freedoms of data subjects during the transfer of personal data abroad.",
-            "In cases where personal data needs to be transferred abroad, the level of data protection of the country to which the transfer will be carried out, the security standards of the relevant service provider, and the protection mechanisms stipulated within the scope of the legislation in force are taken into account. Where necessary, standard contractual clauses, data processing agreements, confidentiality undertakings, and similar legal assurance mechanisms may be utilized.",
-            "With respect to data processing activities carried out through the systems of the third-party service providers used by StayLine, the data protection policies and international data transfer mechanisms of the relevant service providers may also apply. In this scope, the data processing activities carried out by Meta Platforms, Anthropic, cloud service providers, or other technology business partners are subject to the data protection obligations of the relevant providers in force.",
-            "In international data transfer processes, StayLine takes as a basis the transfer of personal data only to the extent necessary for the provision of the service and acts in accordance with the principles of data minimization and proportionality. Personal data is not transferred abroad in cases where it is not connected with or not necessary for the purpose of processing.",
-            "Persons using the platform accept that, due to the technical nature of the services, their personal data may be processed and stored in systems located in different countries. StayLine continues to apply a reasonable level of protective measures for the purpose of ensuring the security of personal data in these processes."
-          ]
-        },
-        {
-          "heading": "13. Cookies and Similar Technologies",
-          "body": [
-            "The StayLine website and platform may use cookies, session tokens, and similar technologies for the purpose of providing the services in a secure and uninterrupted manner. These technologies are used for the purposes of managing users' sessions, carrying out security controls, maintaining system performance, and fulfilling the core functions of the platform.",
-            "Cookies are small data files stored on users' devices that help the website or application to operate more efficiently. The cookies and similar technologies used by StayLine are, as a rule, aimed at fulfilling the technical functions necessary for the operation of the platform.",
-            "StayLine may make use of mandatory technical cookies for the purposes of carrying out users' authentication operations, protecting session information, preventing unauthorized access, detecting security risks, and technically maintaining the services. Since these cookies are necessary for the platform to operate, some services may not function properly if they are disabled.",
-            "The information obtained through the cookies used by StayLine is not used for purposes other than those set out in this Privacy Policy, and the privacy of users' private lives is respected.",
-            "StayLine does not use cookies for the purpose of conducting advertising activities, creating third-party advertising networks, or tracking users' behavior on the internet for marketing purposes. However, in the event that new services are put into operation on the website or platform in the future, changes may be made to the types of cookies used. In this case, the relevant information will be updated and made available to users.",
-            "Users may restrict, delete, or completely disable cookies through the settings of their internet browsers. However, it should be taken into consideration that, in the event that some cookies are disabled, certain features of the website or platform may not function as expected."
-          ]
-        },
-        {
-          "heading": "14. Data Relating to Children",
-          "body": [
-            "StayLine is not a service designed directly for children or made available for the use of children. The platform is a professional business solution developed to be used by hotels, accommodation businesses, and the users authorized by these businesses.",
-            "StayLine does not aim to collect personal data directly from children and does not provide any service aimed at enabling children to register as independent users via the platform. For this reason, no deliberate data collection activity aimed at children is carried out by StayLine.",
-            "However, due to the nature of accommodation services, some personal data relating to children may be transferred to StayLine's systems by the relevant hotels for the purpose of carrying out reservation, accommodation, security, or customer service processes. With respect to such data, the data controller is the relevant hotel or accommodation business, and the relevant data controller is responsible for processing the data in question lawfully, providing the necessary disclosures, and, where required by legislation, obtaining the necessary permissions.",
-            "StayLine processes personal data relating to children solely in accordance with the instructions of the relevant data controller and to the extent necessary for the provision of the service. The data processed in this scope is protected subject to the security and confidentiality measures set out in this Privacy Policy.",
-            "A parent, guardian, or legal representative may contact StayLine if they believe that personal data relating to a child not belonging to them is being processed unlawfully. In such a case, StayLine, depending on the nature of the request, will carry out the necessary evaluations in cooperation with the relevant data controller and will carry out the necessary procedures within the scope of the legislation in force."
-          ]
-        },
-        {
-          "heading": "15. Changes to the Policy",
-          "body": [
-            "StayLine reserves the right to review and update this Privacy Policy at any time in line with changes occurring in the legislation in force, updates in data protection practices, technological developments, the expansion or change of the scope of services, the provision of new products and services, or operational requirements.",
-            "Changes to be made to the Privacy Policy enter into force upon the publication of the updated text on the StayLine website. Unless otherwise expressly stated, the updated Policy is deemed valid as of the date it is published, and continued use of the platform means that the provisions of the current Policy have been accepted.",
-            "In the event that significant changes that may affect the rights of data subjects are made, StayLine may inform users through the communication methods it deems appropriate. However, it is the users' own responsibility to review the current Privacy Policy at regular intervals.",
-            "The most current version of the Policy is always accessible via the StayLine website, and the \"Last Update Date\" section at the beginning of the Policy indicates when the relevant text was last revised.",
-            "Should any provision of this Policy become invalid or unenforceable, this shall not affect the validity of the other provisions of the Policy. In such a case, the relevant provision shall be interpreted in the manner most consistent with the legislation in force and the purpose of the Policy."
-          ]
-        },
-        {
-          "heading": "16. Contact",
-          "body": [
-            "For any questions, opinions, requests, and applications regarding the processing of personal data, data security practices, data subject rights, or the data processing activities carried out by StayLine, you may contact us through the communication channels set out below within the scope of this Privacy Policy.",
-            "Your requests relating to your personal data are evaluated within the framework of the data protection legislation in force, and applications will be concluded within the shortest possible time and within the periods stipulated in the relevant legislation. Depending on the nature of the request, it may be necessary to carry out identity verification or to request additional information and documents.",
-            "StayLine undertakes to provide a reasonable level of technical and administrative support in order to ensure that data subjects can effectively exercise their rights. However, in cases where StayLine acts as a data processor, the evaluation and instruction of the relevant data controller, namely the hotel or accommodation business, may be required in order for applications to be concluded.",
-            "All requests relating to privacy, data protection, and the processing of personal data may be submitted through the contact information below:",
-            "StayLine",
-            "Email: info@stayline.net",
-            "Website: www.stayline.net",
-            "StayLine recommends that applications be submitted in as much detail as possible in order for the applications to be made under this Privacy Policy to be evaluated more quickly and soundly."
-          ]
+          "heading": "12. Contact",
+          "contact": true
         }
       ]
     },
     "terms": {
       "title": "Terms of Use",
-      "lastUpdated": "Last updated: 14 June 2026",
-      "intro": [],
+      "lastUpdated": "Last updated: 22 December 2026",
+      "intro": [
+        "These terms cover the stayline.net site and the StayLine service. The service is offered only to hotels and other businesses, not to consumers.",
+        "If a separate written contract or offer has been signed with the hotel and conflicts with these terms, that contract applies. If the Turkish and English versions differ, the Turkish version applies."
+      ],
       "sections": [
         {
-          "heading": "1. Parties and Subject Matter",
+          "heading": "1. Parties",
           "body": [
-            "These Terms of Use (\"Terms\") govern the terms and conditions relating to the use of the website, software, mobile applications, API services, artificial intelligence-supported solutions and all related services offered by StayLine.",
-            "StayLine is a technology platform that enables hotels, accommodation businesses and other commercial enterprises to manage their guest communication processes, track requests, benefit from artificial intelligence-supported services and carry out their operational processes in a digital environment.",
-            "All persons who visit the platform, create an account, benefit from the services or access the platform in any way declare that they have read, understood and accepted these Terms of Use."
+            "The service is provided by İsmail Akkul under the StayLine brand (\"StayLine\"). The business receiving it is the \"Hotel\", and the people the Hotel opens dashboard accounts for are \"users\".",
+            "Visiting the site does not create a contract. The service contract is formed when the Hotel accepts the offer."
           ]
         },
         {
-          "heading": "2. Scope of Services",
+          "heading": "2. The service",
           "body": [
-            "The services offered by StayLine may include guest communication, WhatsApp Business integration, artificial intelligence-supported message management, request routing systems, translation services, reporting tools, analytics systems and other digital solutions offered by the platform.",
-            "StayLine reserves the right to develop, change, expand, narrow or remove certain features of the scope of the services.",
-            "It is not guaranteed that all of the services offered through the platform will be included for every user or every subscription package."
+            "StayLine provides a dashboard and an AI-supported assistant for receiving and translating guest messages from WhatsApp and phone, passing requests to departments, and reporting. The features the Hotel receives are listed in the offer.",
+            "We may improve or change the service. If we are going to remove a core feature you use, we give at least 30 days' notice."
           ]
         },
         {
-          "heading": "3. Account Creation and User Responsibilities",
+          "heading": "3. Fees",
           "body": [
-            "In order to benefit from certain features of the platform, the creation of a user account may be required.",
-            "Users accept that the information they provide when creating an account is accurate, current and complete. StayLine is not responsible for consequences arising from incorrect or incomplete information.",
-            "Users are obliged to ensure the security of their account information and passwords. Transactions carried out through the account are deemed to have been carried out by the user.",
-            "Users are obliged to immediately notify StayLine if they notice that their accounts are being used by unauthorized persons."
+            "The fee, currency, tax, payment date and contract period are stated in the offer. Unless the offer says otherwise, Meta's WhatsApp message fees and phone operator fees are paid by the Hotel."
           ]
         },
         {
-          "heading": "4. Lawful and Appropriate Use",
+          "heading": "4. Accounts",
           "body": [
-            "Users agree to use the platform in accordance with the applicable legislation, general moral rules and the rights of third parties.",
-            "Use of the platform for the following purposes is prohibited:"
+            "Users use their own account and do not share passwords. The Hotel promptly closes the accounts of people who leave. Any unauthorised use must be reported to StayLine immediately."
+          ]
+        },
+        {
+          "heading": "5. Prohibited use",
+          "body": [
+            "The service may not be used to:"
           ],
           "bullets": [
-            "Engaging in unlawful activities",
-            "Sending spam or bulk unsolicited messages",
-            "Infringing the rights of third parties",
-            "Spreading malicious software",
-            "Attempting to breach the security of the system",
-            "Making unauthorized access attempts",
-            "Violating Meta Platforms or WhatsApp Business policies",
-            "Processing or sharing personal data unlawfully"
+            "Send unlawful content or infringe the rights of others",
+            "Send bulk or commercial messages to people who have not agreed to them",
+            "Break WhatsApp Business and Meta rules",
+            "Attempt unauthorised access, probe the system's security or spread malware",
+            "Copy the software, try to obtain its source code or resell it"
           ],
           "note": [
-            "StayLine has the right to suspend or terminate a user account if it detects that these provisions have been violated."
+            "We may suspend an account in case of a serious breach or a security risk. If it is not urgent, we first warn you and allow a reasonable time to fix it."
           ]
         },
         {
-          "heading": "5. WhatsApp Business Services",
+          "heading": "6. WhatsApp and commercial messages",
           "body": [
-            "StayLine provides its services through the WhatsApp Business Platform and WhatsApp Cloud API infrastructure offered by Meta Platforms.",
-            "When benefiting from WhatsApp services, users are obliged to comply with the current terms of use, commerce policies and other rules published by Meta Platforms.",
-            "StayLine is not responsible for consequences that may arise due to restrictions, account closures, access blocks or policy violations applied by Meta Platforms."
+            "The service runs on Meta's WhatsApp Business Platform. The Hotel follows Meta's current terms. Restrictions Meta places on a number, or its outages, are outside StayLine's control.",
+            "Promotional messages are subject to Turkish Law No. 6563 and the Message Management System (İYS). Obtaining the recipient's approval, registering it with İYS and applying opt-outs are the Hotel's responsibility."
           ]
         },
         {
-          "heading": "6. Artificial Intelligence Services",
+          "heading": "7. Artificial intelligence",
           "body": [
-            "Some features offered by StayLine may be operated using artificial intelligence technologies.",
-            "Responses, translations, suggestions, analyses or classifications generated by artificial intelligence systems are of an auxiliary nature only. These outputs do not constitute definitive information, professional advice or a guarantee.",
-            "Users are obliged to carry out the necessary checks before using content generated by artificial intelligence.",
-            "StayLine cannot be held responsible for errors, deficiencies or inaccuracies that may occur in content generated by artificial intelligence systems."
+            "The assistant answers from the information the Hotel enters, and it can make mistakes. The Hotel keeps the information correct and current, checks answers regularly and does not use the assistant for medical, legal or emergency advice. It always gives guests a way to reach a person in an emergency.",
+            "The Hotel clearly tells its guests that they are writing or talking to an AI assistant."
           ]
         },
         {
-          "heading": "7. Intellectual Property Rights",
+          "id": "veri-isleme",
+          "heading": "8. Processing of personal data",
           "body": [
-            "The intellectual and industrial property rights over the StayLine platform, its software, user interfaces, designs, database structures, logos, trademarks, visuals, algorithms, artificial intelligence integrations and all other content belong to StayLine or to the relevant rights holders.",
-            "Users are granted only a limited, revocable and non-transferable right of use for the purpose of benefiting from the services.",
-            "Users may not copy, reproduce, reverse engineer, attempt to obtain the source code of or use for commercial purposes the platform without the written permission of StayLine."
+            "For guest data, the Hotel is the data controller and StayLine is the data processor. This section sets out the parties' data processing terms under Article 12 of the KVKK.",
+            "StayLine:"
+          ],
+          "bullets": [
+            "Processes data only to provide the service and on the Hotel's instructions; does not use it for its own purposes, sell it or train AI with it.",
+            "Binds everyone with access to the data to confidentiality. This duty continues after the contract ends.",
+            "Applies the security measures in section 7 of the Privacy Policy.",
+            "Gives the Hotel at least 15 days' notice before using a new sub-processor beyond the providers in section 4 of the Privacy Policy; if the Hotel objects for a justified reason, it may end the contract without penalty.",
+            "Reports any breach affecting guest data to the Hotel without delay and within 48 hours at the latest, and helps investigate it.",
+            "Gives the Hotel export and deletion tools in the dashboard for answering guest requests, and forwards requests it receives itself.",
+            "Answers the Hotel's reasonable audit questions and provides information showing compliance.",
+            "Deletes the Hotel's data within 30 days after the contract ends, giving the Hotel a copy first if it wants one."
+          ],
+          "note": [
+            "The Hotel is responsible for informing its guests, determining the legal ground for processing, providing the safeguard under Article 9 of the KVKK for transfers abroad through WhatsApp, and registering with VERBİS where required. StayLine provides the information needed for these."
           ]
         },
         {
-          "heading": "8. Protection of Personal Data",
+          "heading": "9. Intellectual property",
           "body": [
-            "StayLine carries out its activities relating to the processing of personal data in accordance with the applicable data protection legislation.",
-            "Detailed information regarding the processing of personal data is set out in the Privacy Policy and the KVKK Disclosure Notice.",
-            "With respect to the guest data processed through the platform, the data controller is the relevant hotel or accommodation business. StayLine acts in the capacity of data processor with respect to this data."
+            "The software, design, brand and documents belong to StayLine. The Hotel receives a non-transferable right to use them during the contract. Content entered by the Hotel, and guest data, belong to the Hotel."
           ]
         },
         {
-          "heading": "9. Service Continuity and Interruptions",
+          "heading": "10. Interruptions",
           "body": [
-            "StayLine aims to provide its services at the highest possible level of availability.",
-            "Nevertheless, temporary interruptions in services may occur due to maintenance work, updates, problems originating from third-party service providers, internet infrastructure problems, cyber attacks, force majeure or technical malfunctions.",
-            "StayLine does not guarantee that the services will be uninterrupted, error-free or continuously accessible."
+            "We work to keep the service running but do not guarantee that it will be uninterrupted. Maintenance, internet and power cuts, failures at Meta or the operator, and force majeure may stop it temporarily. We try to announce planned maintenance in advance. The Hotel keeps open a way for guests to reach reception when the assistant is not working."
           ]
         },
         {
-          "heading": "10. Limitation of Liability",
+          "heading": "11. Liability",
           "body": [
-            "To the extent permitted by the applicable legislation, StayLine cannot be held responsible for direct or indirect damages, data losses, business losses, revenue losses, reputational losses or disputes with third parties arising from the use or inability to use the platform.",
-            "In the event that StayLine is held liable for any reason, its liability shall be limited to the service fee paid to StayLine by the relevant user within the last twelve months.",
-            "This limitation does not apply in cases of gross negligence or willful misconduct."
+            "StayLine is not liable for indirect losses such as loss of profit or reputation. Its total liability is limited to the service fees the Hotel paid in the 12 months before the damage occurred.",
+            "These limits do not apply to intent or gross negligence, to death or personal injury, or where the law does not allow liability to be limited."
           ]
         },
         {
-          "heading": "11. Suspension and Termination",
+          "heading": "12. Term and termination",
           "body": [
-            "StayLine may temporarily suspend or completely terminate a user account in cases of violation of these Terms of Use, detection of unlawful use, occurrence of a security risk or violation of the rules of third-party providers.",
-            "Users may also terminate their accounts and use of the services at any time.",
-            "Termination does not eliminate the rights and obligations of the parties that have accrued up to the date of termination."
+            "The contract runs for the period in the offer. If no period is stated, either party may end it with 30 days' written notice. If a party breaches an important obligation and does not fix it within 15 days of a written warning, the other party may end the contract immediately."
           ]
         },
         {
-          "heading": "12. Changes",
+          "heading": "13. Changes",
           "body": [
-            "StayLine reserves the right to update, change or reorganize these Terms of Use at any time.",
-            "The updated text enters into force on the date it is published on the website. Continued use of the platform means that the current terms have been accepted."
+            "If we change these terms, we e-mail customer hotels at least 30 days before the change takes effect. A Hotel that does not accept the change may end the contract without penalty in that time. Changes the law requires immediately are excepted."
           ]
         },
         {
-          "heading": "13. Applicable Law and Jurisdiction",
+          "heading": "14. Governing law",
           "body": [
-            "The law of the Republic of Türkiye shall apply to the interpretation and implementation of these Terms of Use.",
-            "The Antalya Courts and Antalya Enforcement Offices shall have exclusive jurisdiction in the resolution of any disputes arising from or connected with these Terms of Use."
+            "These terms are governed by the law of the Republic of Türkiye. For disputes between merchants, the courts and enforcement offices of Antalya have jurisdiction; mandatory jurisdiction rules are reserved."
           ]
         },
         {
-          "heading": "14. Contact",
-          "body": [
-            "For any questions, opinions or requests regarding these Terms of Use, you may contact us through the following contact information:",
-            "StayLine",
-            "Email: info@stayline.net",
-            "Website: www.stayline.net"
-          ]
+          "heading": "15. Contact",
+          "contact": true
         }
       ]
     },
     "kvkk": {
       "title": "KVKK Disclosure Notice",
-      "lastUpdated": "Last updated: 14 June 2026",
-      "intro": [],
+      "lastUpdated": "Last updated: 22 December 2026",
+      "intro": [
+        "This notice is given under Article 10 of the Turkish Personal Data Protection Law No. 6698 (KVKK) to people for whom StayLine is the data controller: site visitors, people who ask for a demo or write to us, representatives of customer hotels, and dashboard users.",
+        "It is for information only; it is not a consent form. If the Turkish and English versions differ, the Turkish version applies."
+      ],
       "sections": [
         {
-          "heading": "1. Identity of the Data Controller",
+          "heading": "1. Data controller",
           "body": [
-            "This Disclosure Notice has been prepared by StayLine, acting in its capacity as data controller, pursuant to Article 10 of the Personal Data Protection Law No. 6698 (\"KVKK\").",
-            "StayLine is a technology platform that provides guest communication, operations management, and artificial intelligence-supported services developed for hotels and accommodation businesses.",
-            "For any questions, requests, and applications within the scope of the KVKK, you may contact us through the following communication channels:"
+            "İsmail Akkul, operating under the StayLine brand."
           ],
+          "contact": true
+        },
+        {
+          "heading": "2. What we process, why, and on what legal ground",
+          "table": {
+            "head": [
+              "Who",
+              "Data",
+              "Purpose",
+              "Legal ground (KVKK)"
+            ],
+            "rows": [
+              [
+                "Site visitor",
+                "IP address, browser details, time of visit",
+                "Showing the site, detecting attacks and errors",
+                "Art. 5/2-f: legitimate interest"
+              ],
+              [
+                "Person asking for a demo",
+                "Name, hotel name, e-mail, phone, number of rooms, your note",
+                "Creating the booking, sending confirmation, holding the meeting",
+                "Art. 5/2-c: directly related to entering into a contract"
+              ],
+              [
+                "Person writing to us",
+                "Name, contact details, content of the correspondence",
+                "Answering your question",
+                "Art. 5/2-f: legitimate interest"
+              ],
+              [
+                "Hotel representative",
+                "Name, position, contact and invoice details",
+                "Carrying out the contract, invoicing, support",
+                "Art. 5/2-c: performance of a contract; Art. 5/2-ç: legal obligation"
+              ],
+              [
+                "Dashboard user",
+                "Name, username, e-mail, sign-in time, IP address, log of actions",
+                "Signing in, protecting the account and guest data",
+                "Art. 5/2-f: legitimate interest; Art. 5/2-ç: data security obligation"
+              ],
+              [
+                "Everyone",
+                "Whichever of the above is needed",
+                "Establishing, exercising or defending a right; official requests",
+                "Art. 5/2-e: protection of a right; Art. 5/2-ç: legal obligation"
+              ]
+            ]
+          },
+          "note": [
+            "We do not ask for special categories of personal data. None of our processing relies on explicit consent; if that changes, we will ask you separately, in a separate text."
+          ]
+        },
+        {
+          "heading": "3. How we collect data",
+          "body": [
+            "We get data from you through the demo form, e-mail, phone or a meeting; from your hotel's administrator for dashboard accounts; and automatically, through server logs and necessary cookies, for visit and session records."
+          ]
+        },
+        {
+          "heading": "4. Who we transfer data to, and why",
           "bullets": [
-            "Email: info@stayline.net",
-            "Website: www.stayline.net"
-          ]
-        },
-        {
-          "heading": "2. Personal Data Processed",
-          "body": [
-            "The personal data processed by StayLine may vary depending on the manner in which you use the services.",
-            "When you visit the website, request a demo, contact us, or become a platform user, your name and surname information, contact information, user account information, IP address, device and browser information, session records, technical log records, and other information shared by you with us may be processed.",
-            "In addition, with respect to platform users, user account information, authorization and role information, login records, and system usage records may also be processed."
-          ]
-        },
-        {
-          "heading": "3. Purposes of Processing Personal Data",
-          "body": [
-            "Your personal data;",
-            "may be processed for the purposes of providing platform services, creating and managing user accounts, providing technical support services, ensuring system security, carrying out communication activities, evaluating your requests, improving service quality, enhancing user experience, fulfilling legal obligations, carrying out information security processes, and resolving potential disputes."
-          ]
-        },
-        {
-          "heading": "4. Legal Grounds for Processing Personal Data",
-          "body": [
-            "Your personal data;",
-            "as set out in Article 5 of the KVKK;"
-          ],
-          "bullets": [
-            "Being expressly provided for by law",
-            "Being directly related to the establishment or performance of a contract",
-            "Being mandatory for the data controller to fulfill its legal obligation",
-            "Processing of data being mandatory for the establishment, exercise, or protection of a right",
-            "The existence of legitimate interests of the data controller, provided that it does not harm the fundamental rights and freedoms of the data subject"
+            "Our hosting and e-mail provider (Hostinger): to publish the site and deliver e-mail",
+            "Meta (WhatsApp): to send request notifications to the staff number saved in the dashboard",
+            "Our accountant: for invoices and accounting records",
+            "Public authorities and courts: where the law requires it"
           ],
           "note": [
-            "is processed on the basis of these legal grounds.",
-            "In cases requiring explicit consent, the explicit consent of the data subject is obtained."
+            "Servers of the hosting, e-mail and WhatsApp providers may be abroad. These transfers are subject to the rules in Article 9 of the KVKK. We give your data to no one for marketing."
           ]
         },
         {
-          "heading": "5. Transfer of Personal Data",
+          "heading": "5. How long we keep data",
           "body": [
-            "Your personal data may be transferred to technical infrastructure providers, business partners, cloud service providers, authorized public institutions and organizations, and other persons or organizations permitted by the legislation, for the purpose of providing the services.",
-            "Within the scope of operating the platform, third-party service providers such as Meta Platforms, Anthropic, and data hosting service providers may be used."
+            "The periods and automatic deletion are shown in one table in section 6 of the Privacy Policy. For example, your demo details are deleted 12 months after the booking."
           ]
         },
         {
-          "heading": "6. Cross-Border Transfer of Data",
+          "heading": "6. Your rights",
           "body": [
-            "Due to the technology infrastructures used and third-party service providers, your personal data may be processed or stored on servers located abroad.",
-            "Such data transfers are carried out by taking the necessary security measures within the framework of the relevant provisions of the KVKK and the applicable legislation."
+            "Under Article 11 of the KVKK you can apply to us to:"
+          ],
+          "bullets": [
+            "Learn whether your personal data is processed, and ask for information if it is",
+            "Learn why it is processed and whether it is used for that purpose",
+            "Know the third parties it is transferred to, in Türkiye or abroad",
+            "Have incomplete or wrong data corrected",
+            "Have it erased or destroyed",
+            "Have corrections and erasure passed on to those the data was transferred to",
+            "Object to a result against you that comes solely from automated analysis",
+            "Claim compensation for damage caused by unlawful processing"
           ]
         },
         {
-          "heading": "7. Special Disclosure Regarding Guest Data",
+          "heading": "7. How to apply",
           "body": [
-            "With respect to guest data transferred to the system by hotels using the StayLine platform, the data controller is the relevant hotel or accommodation business.",
-            "StayLine acts in its capacity as data processor with respect to this data and processes personal data only in accordance with the instructions of the relevant data controller.",
-            "Requests regarding access, correction, deletion, and similar matters concerning guest data should be directed primarily to the relevant hotel or accommodation business."
+            "You can send your application to info@stayline.net from the e-mail address you gave us earlier and that is in our records, or submit it in writing, by registered electronic mail (KEP), secure electronic signature or mobile signature using the contact details in section 1.",
+            "The application must include:"
+          ],
+          "bullets": [
+            "Your name and surname; your signature if it is in writing",
+            "Your Turkish ID number; if you are a foreign national, your nationality and passport number",
+            "Your address for notifications",
+            "Your e-mail address or phone number for the reply, if any",
+            "The subject of your request"
+          ],
+          "note": [
+            "We answer as soon as possible and within 30 days at the latest, free of charge. If the request involves an additional cost, the fee set by the Board may be charged.",
+            "If your application is rejected, you find the answer insufficient or you get no answer in time, you can complain to the Personal Data Protection Board within 30 days of learning the answer and in any case within 60 days of your application."
           ]
         },
         {
-          "heading": "8. Rights of the Data Subject",
+          "heading": "8. Hotel guests",
           "body": [
-            "Pursuant to Article 11 of the KVKK, data subjects;",
-            "have the right to learn whether their personal data is being processed, to request information regarding such processing if it has been processed, to learn the purpose of processing, to request the correction of data that has been processed incompletely or incorrectly, to request its deletion or destruction, and to exercise their other rights provided for by law.",
-            "You may submit your requests regarding these rights to info@stayline.net.",
-            "StayLine will evaluate and conclude applications within the periods provided for in the applicable legislation."
+            "If you are a guest of a hotel, the hotel is the data controller and informs you. Section 2 of the Privacy Policy explains what StayLine does on the hotel's behalf."
           ]
         }
       ]
     },
     "cookies": {
       "title": "Cookie Policy",
-      "lastUpdated": "Last updated: 14 June 2026",
-      "intro": [],
+      "lastUpdated": "Last updated: 22 December 2026",
+      "intro": [
+        "This site and the StayLine dashboard use only the cookies they need to work. There are no advertising, analytics or social media cookies, and we don't track you on other sites.",
+        "That is why we inform you rather than ask for consent. If we ever add a cookie that isn't necessary, we will ask first, and refusing it won't stop you using the site."
+      ],
       "sections": [
         {
-          "heading": "1. Purpose",
+          "heading": "1. What a cookie is",
           "body": [
-            "This Cookie Policy (the “Policy”) has been prepared to inform users about the cookies, similar technologies, and their purposes of use that are employed when the StayLine website and platform are visited.",
-            "StayLine may use cookies and similar technologies in order to improve the user experience, ensure the secure operation of the website and platform, and provide its core services.",
-            "This Policy applies to all users who visit the StayLine website and benefit from the platform services."
+            "A cookie is a small text file that a site saves in your browser. We also list \"local storage\" entries, which do the same job."
           ]
         },
         {
-          "heading": "2. What Is a Cookie?",
-          "body": [
-            "Cookies are small text files stored on your browser or device when you visit a website. By means of cookies, a website can remember your preferences, provide session management, and help deliver services more efficiently.",
-            "Cookies do not harm your device and do not provide direct access to your personal data. However, in certain cases they may help store specific information in order to improve the user experience."
-          ]
-        },
-        {
-          "heading": "3. Types of Cookies Used",
-          "body": [
-            "The cookies used by StayLine consist primarily of technical cookies that are necessary for the operation of the website and platform."
-          ],
-          "subsections": [
-            {
-              "heading": "Mandatory Cookies",
-              "body": [
-                "These cookies are necessary for the website and platform to function properly. They may be used to manage user sessions, perform security checks, carry out login operations, and ensure system security.",
-                "If these cookies are disabled, certain parts of the website or platform may not function properly."
+          "heading": "2. stayline.net",
+          "table": {
+            "head": [
+              "Name",
+              "What it does",
+              "Duration",
+              "Type"
+            ],
+            "rows": [
+              [
+                "NEXT_LOCALE",
+                "Remembers the language you chose",
+                "Until you close the browser",
+                "Cookie, necessary"
+              ],
+              [
+                "theme",
+                "Remembers your light or dark choice",
+                "Until you delete it",
+                "Local storage, functional"
+              ],
+              [
+                "sl-intro",
+                "Stops the opening animation from replaying during a visit",
+                "Until you close the tab",
+                "Session storage, functional"
+              ],
+              [
+                "sl-cookie-notice",
+                "Remembers that you closed the cookie notice",
+                "Until you delete it",
+                "Local storage, necessary"
               ]
-            },
-            {
-              "heading": "Functionality Cookies",
-              "body": [
-                "Certain functionality cookies may be used to remember user preferences and to ensure services are delivered more efficiently. By means of these cookies, information such as language preferences or session preferences may be stored."
+            ]
+          }
+        },
+        {
+          "heading": "3. Dashboard (hotel staff)",
+          "table": {
+            "head": [
+              "Name",
+              "What it does",
+              "Duration",
+              "Type"
+            ],
+            "rows": [
+              [
+                "gf_at",
+                "Keeps you signed in",
+                "15 minutes, renewed automatically",
+                "Cookie, necessary"
+              ],
+              [
+                "gf_rt",
+                "Renews the session",
+                "7 days",
+                "Cookie, necessary"
+              ],
+              [
+                "gf_csrf",
+                "Stops another site from acting in your name",
+                "7 days",
+                "Cookie, necessary"
+              ],
+              [
+                "gf_last_hotel",
+                "Opens the right hotel's sign-in page after you sign out",
+                "30 days",
+                "Cookie, functional"
+              ],
+              [
+                "NEXT_LOCALE",
+                "Remembers the dashboard language",
+                "1 year",
+                "Cookie, functional"
+              ],
+              [
+                "stayline-theme, notification setting",
+                "Remembers your appearance and sound choices",
+                "Until you delete it",
+                "Local storage, functional"
               ]
-            }
+            ]
+          },
+          "note": [
+            "Session cookies cannot be read by code on the page and are sent only over an encrypted connection.",
+            "When a hotel administrator opens the WhatsApp connection page, Meta's sign-up window loads. Meta may use its own cookies there, under Meta's policy."
           ]
         },
         {
-          "heading": "4. Purposes of Use of Cookies",
+          "heading": "4. Legal ground",
           "body": [
-            "The cookies used by StayLine may be used for the following purposes:"
-          ],
-          "bullets": [
-            "Managing user sessions",
-            "Providing access to the platform",
-            "Protecting information security",
-            "Preventing unauthorized access",
-            "Detecting technical errors",
-            "Providing services in a secure and uninterrupted manner",
-            "Remembering user preferences",
-            "Maintaining platform performance"
+            "These entries are needed to provide the service you ask for and keep it secure, or they remember your own choice. They rely on Article 5/2 (c) and (f) of the KVKK; explicit consent is not required. All are first-party and their contents are not passed to third parties."
           ]
         },
         {
-          "heading": "5. Advertising and Tracking Cookies",
+          "heading": "5. How to delete them",
           "body": [
-            "StayLine does not use third-party cookies that create advertising networks for the purpose of tracking users’ behavior on the internet.",
-            "StayLine does not use cookies for the purpose of creating advertising profiles of users, conducting behavioral advertising activities, or transferring data to third-party advertising networks.",
-            "However, in the future, if new services are added to the website or platform, changes may be made to the types of cookies used. In such a case, this Policy will be updated and made available to users."
+            "You can delete or block cookies and site data in your browser settings. You can still browse this site; the dashboard cannot be used without session cookies."
           ]
         },
         {
-          "heading": "6. Third-Party Services",
-          "body": [
-            "StayLine may make use of certain third-party service providers in order to operate the website or platform technically. The technical tools used by these service providers may use their own cookies or similar technologies.",
-            "Where such services are used, the privacy and cookie policies of the relevant third parties may also apply."
-          ]
-        },
-        {
-          "heading": "7. Managing Cookies",
-          "body": [
-            "Users may accept, reject, delete, or restrict cookies through the settings of their internet browsers.",
-            "Cookie preferences can be managed differently for each browser, and users can find the necessary information in the help menu of the browser they use.",
-            "Nevertheless, if certain cookies are disabled, specific features of the website or platform may not function as expected."
-          ]
-        },
-        {
-          "heading": "8. Changes to the Policy",
-          "body": [
-            "StayLine reserves the right to update this Cookie Policy in line with changes in legislation, technical requirements, or changes in the scope of services.",
-            "The updated Policy enters into force on the date it is published on the website."
-          ]
-        },
-        {
-          "heading": "9. Contact",
-          "body": [
-            "For your questions regarding the use of cookies and the protection of personal data, you may contact us using the contact details below:",
-            "StayLine",
-            "Email: info@stayline.net",
-            "Website: www.stayline.net"
-          ]
+          "heading": "6. Contact",
+          "contact": true
         }
       ]
     },
     "dataDeletion": {
       "title": "Data Deletion",
-      "lastUpdated": "Last updated: 12 June 2026",
+      "lastUpdated": "Last updated: 22 December 2026",
       "intro": [
-        "This page explains how to request deletion of personal data associated with StayLine.",
-        "StayLine processes hotel guest data on behalf of hotels. In most cases the hotel that collected the data is the controller, and we act on its instructions."
+        "You can ask for your personal data to be deleted in one of the ways on this page. It is free."
       ],
       "sections": [
         {
-          "heading": "Request deletion by email",
+          "heading": "1. If you are a hotel guest",
           "body": [
-            "To request deletion of your personal data, send an email to info@stayline.net. There is no form to fill out — a simple email is enough.",
-            "Please include enough detail for us to verify the request and locate your data."
+            "The fastest way is to contact the hotel you stayed at: the hotel is responsible for the data and can delete it from the dashboard. If you can't reach the hotel, write to info@stayline.net and we will forward your request.",
+            "Please include:"
           ],
           "bullets": [
-            "Email: info@stayline.net",
-            "Tell us which data or account the request concerns (for example, your name and the hotel involved).",
-            "Include enough information for us to identify you, so we can verify the request."
+            "The name of the hotel",
+            "The phone number you used on WhatsApp",
+            "\"I want my data deleted\" is enough; you don't have to give a reason"
+          ],
+          "note": [
+            "To avoid deleting someone else's data, we may ask you to confirm that the number is yours. Please don't send a photo of your ID."
           ]
         },
         {
-          "heading": "What happens next",
+          "heading": "2. What is deleted",
           "body": [
-            "We will acknowledge your request and act on it in line with applicable law. Where StayLine is a processor, we may forward the request to, or confirm it with, the hotel that controls the data. We will delete or anonymize the relevant personal data unless we are required to keep it by law.",
-            "We aim to acknowledge your request within 5 business days and to complete deletion or anonymization within 30 days. Where StayLine acts as a processor, this timing may depend on the hotel that controls the data, and a longer period may apply where required by law."
+            "Your guest record, messages, photos, voice notes and documents, and the raw notifications from WhatsApp are deleted permanently. The text of your closed requests is removed; a request remains only as a count that cannot be linked to anyone.",
+            "The WhatsApp chat on your own phone and records kept by Meta are outside our control."
           ]
         },
         {
-          "heading": "Hotels using StayLine",
+          "heading": "3. If you asked for a demo or have a dashboard account",
           "body": [
-            "If you are a StayLine customer (a hotel), you can also delete or update guest records directly from your account. For help, contact info@stayline.net."
+            "For demo details, write to info@stayline.net from the e-mail address you used. Your hotel administrator can delete your dashboard account."
           ]
+        },
+        {
+          "heading": "4. How long it takes",
+          "body": [
+            "We complete your request within 30 days at the latest and write to tell you. Records we must keep by law, such as invoices, are deleted when the legal period ends; if there are any, we say so in our reply. Copies in backups are deleted when the backup itself expires."
+          ]
+        },
+        {
+          "heading": "5. Hotels using StayLine",
+          "body": [
+            "In the dashboard, under Settings → Personal data request, you can look a guest up by phone number, download a copy of their records and delete everything permanently. When the contract ends, all of the hotel's data is deleted within 30 days; we can give you a copy first if you want one."
+          ]
+        },
+        {
+          "heading": "6. Contact",
+          "contact": true
         }
       ]
+    },
+    "identity": {
+      "operator": "Operated by",
+      "email": "E-mail",
+      "phone": "Phone",
+      "address": "Address",
+      "kep": "Registered e-mail (KEP)",
+      "tax": "Tax office and number",
+      "web": "Site"
     }
   },
   "notFound": {
@@ -1419,7 +1551,7 @@
     },
     "terms": {
       "title": "Terms of Use",
-      "description": "The terms and conditions that govern access to and use of the StayLine platform and website."
+      "description": "Terms for using the StayLine site and service, including data processing terms."
     },
     "kvkk": {
       "title": "KVKK Disclosure Notice",
@@ -1427,11 +1559,11 @@
     },
     "cookies": {
       "title": "Cookie Policy",
-      "description": "The cookies used on the StayLine website and platform, the cookie types, and how to manage your cookie preferences."
+      "description": "The full list of cookies used by the StayLine site and dashboard, how long they last and how to delete them."
     },
     "dataDeletion": {
       "title": "Data Deletion",
-      "description": "How to request deletion of personal data associated with StayLine — email info@stayline.net."
+      "description": "How to have personal data held in StayLine deleted, and how long it takes."
     },
     "demo": {
       "title": "Book a demo — StayLine",
@@ -1471,5 +1603,11 @@
     "another": "Book another time",
     "rateLimited": "Too many attempts. Please try again a little later.",
     "genericError": "The booking could not be created. Please try again or write to {email}."
+  },
+  "cookieNotice": {
+    "label": "Cookie notice",
+    "text": "This site uses only the cookies it needs to work. There are no advertising or tracking cookies.",
+    "link": "Details",
+    "close": "OK"
   }
 }

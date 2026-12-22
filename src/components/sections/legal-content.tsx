@@ -1,4 +1,6 @@
+import type * as React from "react";
 import { useTranslations } from "next-intl";
+import { CONTACT_EMAIL, LEGAL_ENTITY } from "@/lib/site";
 
 type SubSection = {
   heading: string;
@@ -6,8 +8,15 @@ type SubSection = {
   bullets?: string[];
 };
 
+type Table = { head: string[]; rows: string[][] };
+
 type Section = {
+  /** Doğrudan bağlantı için (ör. /privacy#misafir) */
+  id?: string;
   heading: string;
+  table?: Table;
+  /** İşletenin kimlik ve iletişim bilgisi */
+  contact?: boolean;
   body?: string[];
   bullets?: string[];
   /** Paragraphs rendered after the bullet list (e.g. a closing clause). */
@@ -34,6 +43,52 @@ function BulletList({ items }: { items: string[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Geniş ekranda tablo; telefonda her satır, başlıkları yanında bir blok. */
+function LegalTable({ head, rows }: Table) {
+  return (
+    <div role="table" className="mt-5 border-t border-border-strong text-[14px] leading-relaxed">
+      <div role="row" className="hidden gap-4 border-b border-border-strong py-2.5 font-semibold text-text-strong sm:grid" style={{ gridTemplateColumns: `repeat(${head.length}, minmax(0, 1fr))` }}>
+        {head.map((h) => <div role="columnheader" key={h}>{h}</div>)}
+      </div>
+      {rows.map((row) => (
+        <div role="row" key={row[0]} className="grid gap-x-4 gap-y-1 border-b border-border-subtle py-3 sm:[grid-template-columns:var(--cols)]" style={{ "--cols": `repeat(${head.length}, minmax(0, 1fr))` } as React.CSSProperties}>
+          {row.map((cell, i) => (
+            <div role="cell" key={i} className={i === 0 ? "font-medium break-words text-text-strong" : "break-words text-text-body"}>
+              {i > 0 ? <span className="text-text-dim sm:hidden">{head[i]}: </span> : null}
+              {cell}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ContactBlock() {
+  const t = useTranslations("legal.identity");
+  const rows = [
+    ["operator", LEGAL_ENTITY.operator],
+    ["address", LEGAL_ENTITY.address],
+    ["phone", LEGAL_ENTITY.phone],
+    ["email", CONTACT_EMAIL],
+    ["kep", LEGAL_ENTITY.kep],
+    ["tax", LEGAL_ENTITY.tax],
+    ["web", "stayline.net"],
+  ].filter(([, value]) => value);
+  return (
+    <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-[15px] leading-relaxed">
+      {rows.map(([key, value]) => (
+        <div key={key} className="contents">
+          <dt className="text-text-dim">{t(key)}</dt>
+          <dd className="text-text-body">
+            {key === "email" ? <a href={`mailto:${value}`} className="text-brand underline underline-offset-2">{value}</a> : value}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -67,7 +122,7 @@ export function LegalContent({ namespace }: { namespace: string }) {
 
       <div className="mt-10 space-y-10">
         {sections.map((section, i) => (
-          <section key={i}>
+          <section key={i} id={section.id} className="scroll-mt-24">
             <h2 className="text-xl font-semibold text-text-strong">
               {section.heading}
             </h2>
@@ -75,6 +130,9 @@ export function LegalContent({ namespace }: { namespace: string }) {
             {section.body?.map((p, j) => <Paragraph key={j} text={p} />)}
 
             {section.bullets && <BulletList items={section.bullets} />}
+
+            {section.table && <LegalTable {...section.table} />}
+            {section.contact && <ContactBlock />}
 
             {section.note?.map((p, j) => <Paragraph key={j} text={p} />)}
 
